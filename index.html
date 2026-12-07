@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Inteligente</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="intro">
+  <video id="iv2" class="bgv" src="assets/energia.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="vig"></div><div class="scan"></div>
+  <div class="hl">
+    <span class="rec">EN VIVO · MONITOREO A DISTANCIA</span>
+    <h1>Todo el campus, <em>a un vistazo</em></h1>
+    <p>Supervisa edificios, sensores y consumo desde cualquier lugar, en tiempo real, con chat y comandos de voz.</p>
+    <div class="cta"><button id="enter">Entrar al campus →</button><button id="snd" class="g">🔇 Activar sonido</button></div>
+    <p id="hint">Presiona Espacio o Enter para entrar.</p>
+  </div>
+  <div class="ph"><video id="iv" src="assets/energia.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline aria-label="Video de monitoreo a distancia"></video><i class="tag" id="clk">CAM-01</i></div>
+  <div class="hs"><div><span>Nodos en línea</span><b id="h1">8/8</b></div><div><span>Latencia</span><b id="h2">42 ms</b></div><div><span>Potencia del campus</span><b id="h3">—</b></div></div>
+</section>
+
+<div id="tour" hidden></div>
+<div id="app" hidden>
+  <nav>
+    <div class="lg">⚡ Campus<br>Inteligente</div>
+    <a data-v="dash" tabindex="0">📊 Panel</a><a data-v="mon" tabindex="0">📡 Monitoreo remoto</a><a data-v="serv" tabindex="0">🧩 Servicios</a><a data-v="alert" tabindex="0">🚨 Alertas</a><a data-v="demo" tabindex="0">🎛️ Demo y simulador</a>
+  </nav>
+  <main>
+    <header><h2 id="tit">Panel</h2><span class="live" id="rel">En vivo</span><span class="row"><button class="g" id="bDemo">▶ Ver demo guiada</button> <button id="bVoz">🎙 Hablar</button></span></header>
+    <section class="v" id="v-dash"></section>
+    <section class="v" id="v-mon" hidden></section>
+    <section class="v" id="v-serv" hidden></section>
+    <section class="v" id="v-alert" hidden></section>
+    <section class="v" id="v-demo" hidden>
+      <div class="pn"><h3>Cómo funciona</h3>
+        <div class="flow"><div>📡 Nodo ESP32</div>→<div>☁️ Recepción de lecturas</div>→<div>🧠 Reglas y alertas</div>→<div>📊 Panel</div>→<div>💬🎙 Chat y voz</div></div>
+        <p style="color:var(--mu)">Aquí todo es simulado en tu navegador: no hay servidor ni base de datos. Prueba cada pieza:</p>
+        <div class="row" style="display:flex;gap:.5rem;flex-wrap:wrap"><button id="bNodo">📡 Enviar lectura de un nodo</button><button id="bPico" class="g">⚠️ Provocar pico de consumo</button><button id="bAuto" class="g">⏱ Auto: apagado</button></div>
+      </div>
+      <div class="pn"><h3>Registro del nodo</h3><div class="lg2" id="log">Esperando lecturas…</div></div>
+    </section>
+  </main>
+  <div class="fabs"><button id="fVoz" title="Hablar con el asistente" aria-label="Hablar">🎙</button><button id="fChat" title="Abrir chat" aria-label="Chat">💬</button></div>
+  <aside id="chat" hidden>
+    <div class="ch1">Asistente energético <button class="g" id="cX" aria-label="Cerrar">✕</button></div>
+    <div id="ms"></div>
+    <div class="chips" id="cc" style="padding:.4rem .6rem 0"></div>
+    <div class="ci"><input id="ct" placeholder="Escribe: consumo de hoy, alertas…" aria-label="Mensaje"><button id="cs">Enviar</button></div>
+  </aside>
+</div>
+
+<div id="voz" hidden>
+  <div>
+    <canvas id="orb" width="640" height="640" aria-label="Esfera de voz"></canvas>
+    <p id="st">Toca la esfera para hablar</p><p id="tr"></p><p id="an"></p>
+    <div class="chips" id="chips"></div>
+    <button class="g" id="vMl" style="color:#e6f1ec">🎧 Manos libres: apagado</button> <button class="g" id="vX" style="color:#e6f1ec">Cerrar</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
